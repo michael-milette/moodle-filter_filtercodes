@@ -472,11 +472,12 @@ final class conditional_misc_test extends \advanced_testcase {
     public function test_ifworkplace(): void {
         $text = '{ifworkplace}Moodle Workplace detected{/ifworkplace}';
         $result = format_text($text, FORMAT_HTML, ['filter' => true]);
+        $expected = class_exists('tool_tenant\tenancy') ? 'Moodle Workplace detected' : '';
 
         $this->assertEquals(
-            '',
+            $expected,
             $result,
-            sprintf("Classic Moodle should hide Workplace-only content\nActual: '%s'", $result)
+            sprintf("Workplace-only content should match the current environment\nActual: '%s'", $result)
         );
     }
 
